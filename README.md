@@ -1,50 +1,78 @@
-# Welcome to your Expo app 👋
+# Property Listing
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform property-listing app built with Expo and React Native. The current codebase provides the app shell, Clerk authentication setup, and tab navigation; the property browsing tabs are still placeholder screens.
 
-## Get started
+## Current functionality
 
-1. Install dependencies
+- Clerk is configured at the app root with SecureStore-backed token caching.
+- The app entry redirects signed-in users to the tab group and signed-out users to sign-up.
+- Sign-up supports email/password registration and email verification.
+- The sign-in screen is currently a placeholder.
+- Home, Search, Saved, and Profile are available as tabs. These screens are scaffolding; property listings and saved-property behavior are not implemented yet.
+- The Profile screen provides a sign-out action.
+
+## Tech stack
+
+- Expo SDK 54
+- React Native 0.81
+- Expo Router 6
+- Clerk for authentication
+- NativeWind for styling
+
+## Getting started
+
+1. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Set the Clerk publishable key in the project-root `.env` file:
+
+   ```dotenv
+   EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_your_publishable_key
+   ```
+
+   Get the publishable key from your Clerk application. This `EXPO_PUBLIC_` value is bundled into the client app; do not put secret keys in it.
+
+3. Start the development server:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+Use the Expo CLI prompts to open the app on a simulator, device, or web.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Available commands
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Command | Description |
+| --- | --- |
+| `npm run start` | Start the Expo development server |
+| `npm run ios` | Start the app on an iOS simulator |
+| `npm run android` | Start the app on an Android emulator |
+| `npm run web` | Start the web version |
+| `npm run lint` | Run Expo's ESLint configuration |
 
-## Get a fresh project
+## Project structure
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+app/
+  _layout.tsx              Clerk provider and app root
+  index.tsx                Authentication-based entry redirect
+  (auth)/
+    sign-in.tsx            Sign-in placeholder
+    sign-up.tsx            Sign-up and email verification
+  (root)/
+    _layout.tsx            Auth-aware route-group layout
+    (tabs)/
+      _layout.tsx          Home, Search, Saved, and Profile tabs
+      index.tsx
+      search.tsx
+      saved.tsx
+      profile.tsx
+assets/
+  images/
+  tab-icons/
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Routes use Expo Router file-based routing. Parenthesized directory names are route groups and do not appear in the URL.
