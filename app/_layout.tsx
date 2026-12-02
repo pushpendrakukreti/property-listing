@@ -1,5 +1,6 @@
-import { FlatList, Text, TextInput, TouchableOpacity, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+// import { FlatList, Text, TextInput, TouchableOpacity, View } from "react-native";
+// import { SafeAreaView } from "react-native-safe-area-context";
+import { Slot } from "expo-router";
 import "../global.css";
 
 const properties = [
@@ -67,37 +68,38 @@ const properties = [
 
 export default function RootLayout() {
   return (
-    <SafeAreaView className="bg-white p-4">
-      <View style={{ padding: 16 }}>
-        <Text>Hello World!</Text>
-        <TextInput placeholder="Search City" placeholderTextColor="#999" style={{
-          borderWidth: 1,
-          borderColor: "#ddd",
-          borderRadius: 8,
-          padding: 10,
-          marginTop: 12
-        }} />
-        <TouchableOpacity onPress={() => alert("Searching!")} style={{ backgroundColor: "#2563EB", padding: 12, borderRadius: 8, marginTop: 10, alignItems: "center" }}>
-          <Text style={{ color: "#fff", fontWeight: "bold" }}>Search</Text>
-        </TouchableOpacity>
-      </View>
+    <Slot />
+    // <SafeAreaView className="bg-white p-4">
+    //   <View style={{ padding: 16 }}>
+    //     <Text>Hello World!</Text>
+    //     <TextInput placeholder="Search City" placeholderTextColor="#999" style={{
+    //       borderWidth: 1,
+    //       borderColor: "#ddd",
+    //       borderRadius: 8,
+    //       padding: 10,
+    //       marginTop: 12
+    //     }} />
+    //     <TouchableOpacity onPress={() => alert("Searching!")} style={{ backgroundColor: "#2563EB", padding: 12, borderRadius: 8, marginTop: 10, alignItems: "center" }}>
+    //       <Text style={{ color: "#fff", fontWeight: "bold" }}>Search</Text>
+    //     </TouchableOpacity>
+    //   </View>
 
-      <FlatList data={properties} keyExtractor={(item) => item.id}
-        contentContainerStyle={{ padding: 16 }}
-        renderItem={({ item }) => (
-          <View
-            style={{
-              backgroundColor: "#f9f9f9",
-              padding: 12,
-              borderRadius: 10,
-              marginBottom: 10,
-            }}>
-            <Text style={{ fontWeight: "bold" }}>{item.title}</Text>
-            <Text style={{ color: "#666" }}>{item.city}</Text>
-            <Text style={{ color: "#2563EB" }}>{item.price}</Text>
-          </View>
-        )}
-      />
-    </SafeAreaView>
+    //   <FlatList data={properties} keyExtractor={(item) => item.id}
+    //     contentContainerStyle={{ padding: 16 }}
+    //     renderItem={({ item }) => (
+    //       <View
+    //         style={{
+    //           backgroundColor: "#f9f9f9",
+    //           padding: 12,
+    //           borderRadius: 10,
+    //           marginBottom: 10,
+    //         }}>
+    //         <Text style={{ fontWeight: "bold" }}>{item.title}</Text>
+    //         <Text style={{ color: "#666" }}>{item.city}</Text>
+    //         <Text style={{ color: "#2563EB" }}>{item.price}</Text>
+    //       </View>
+    //     )}
+    //   />
+    // </SafeAreaView>
   );
 }
