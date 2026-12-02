@@ -1,10 +1,20 @@
 // import { Text } from "react-native";
 // import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useAuth } from "@clerk/expo";
 import { Redirect } from "expo-router";
 
 export default function Index() {
-  return <Redirect href="/(root)/(tabs)" />
+  const { isSignedIn, isLoaded } = useAuth();
+
+  if (!isLoaded) return null;
+
+  // Redirect based on auth state
+  if (isSignedIn) return <Redirect href="/(root)/(tabs)" />
+
+  return <Redirect href="/sign-up" />
+
+  // return <Redirect href="/(root)/(tabs)" />
   // return (
   //   <SafeAreaView>
   //     <Text>Hello World!</Text>
