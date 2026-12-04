@@ -1,40 +1,67 @@
-
-import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { Tabs } from "expo-router";
 
 export default function TabLayout() {
-    return (
-        <NativeTabs tintColor="#2563EB">
-            <NativeTabs.Trigger name="index">
-                <Icon
-                    sf="house.fill"
-                    androidSrc={require("../../../assets/tab-icons/home.png")}
-                />
-                <Label>Home</Label>
-            </NativeTabs.Trigger>
-
-            <NativeTabs.Trigger name="search">
-                <Icon
-                    sf="magnifyingglass"
-                    androidSrc={require("../../../assets/tab-icons/search.png")}
-                />
-                <Label>Search</Label>
-            </NativeTabs.Trigger>
-
-            <NativeTabs.Trigger name="saved">
-                <Icon
-                    sf="heart.fill"
-                    androidSrc={require("../../../assets/tab-icons/heart.png")}
-                />
-                <Label>Saved</Label>
-            </NativeTabs.Trigger>
-
-            <NativeTabs.Trigger name="profile">
-                <Icon
-                    sf="person.fill"
-                    androidSrc={require("../../../assets/tab-icons/profile.png")}
-                />
-                <Label>Profile</Label>
-            </NativeTabs.Trigger>
-        </NativeTabs>
-    );
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: "#2563EB",
+        tabBarInactiveTintColor: "#6B7280",
+      }}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: "Home",
+          tabBarIcon: ({ color, focused, size }) => (
+            <Ionicons
+              name={focused ? "home" : "home-outline"}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="search"
+        options={{
+          title: "Search",
+          tabBarIcon: ({ color, focused, size }) => (
+            <Ionicons
+              name={focused ? "search" : "search-outline"}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="saved"
+        options={{
+          title: "Saved",
+          tabBarIcon: ({ color, focused, size }) => (
+            <Ionicons
+              name={focused ? "heart" : "heart-outline"}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: ({ color, focused, size }) => (
+            <Ionicons
+              name={focused ? "person" : "person-outline"}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+    </Tabs>
+  );
 }
