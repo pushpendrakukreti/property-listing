@@ -1,23 +1,22 @@
-// import { Text } from "react-native";
-// import { SafeAreaView } from "react-native-safe-area-context";
-
 import { useAuth } from "@clerk/expo";
 import { Redirect } from "expo-router";
+import React from "react";
+import { ActivityIndicator, View } from "react-native";
 
 export default function Index() {
   const { isSignedIn, isLoaded } = useAuth();
 
-  if (!isLoaded) return null;
+  if (!isLoaded) {
+    return (
+      <View className="flex-1 justify-center items-center bg-white">
+        <ActivityIndicator size="large" color="#2563EB" />
+      </View>
+    );
+  }
 
-  // Redirect based on auth state
-  if (isSignedIn) return <Redirect href="/(root)/(tabs)" />
+  if (isSignedIn) {
+    return <Redirect href="/(root)/(tabs)" />;
+  }
 
-  return <Redirect href="/sign-up" />
-
-  // return <Redirect href="/(root)/(tabs)" />
-  // return (
-  //   <SafeAreaView>
-  //     <Text>Hello World!</Text>
-  //   </SafeAreaView>
-  // );
+  return <Redirect href="/sign-in" />;
 }
